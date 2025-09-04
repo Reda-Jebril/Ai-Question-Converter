@@ -275,97 +275,13 @@
             .generation-content { grid-template-columns: 1fr; }
         }
     </style>
-  <!-- Arabic Justify & Poetry (must be inside <head>) -->
-<style id="arabic-rtl-overrides">
-  /* محاذاة عربية عامة لكل العناصر غير حقول الإدخال */
-  :lang(ar):not(input):not(textarea):not(select):not(button) {
-    text-align: justify !important;
-    text-align-last: justify;
-    text-justify: inter-word;
-    line-height: 1.9;
-    overflow-wrap: anywhere;
-    hyphens: none;
-    text-wrap: pretty;
-  }
-
-  /* ترك عناصر الإدخال بمحاذاة البداية */
-  :lang(ar) input,
-  :lang(ar) textarea,
-  :lang(ar) select,
-  :lang(ar) button { text-align: start !important; }
-
-  /* math-field لا يتمدد */
-  :lang(ar) math-field {
-    text-align: start !important;
-    white-space: nowrap;
-  }
-
-  /* أشهر عناصر المعاينة عندك */
-  :lang(ar) .LexicalTheme__paragraph,
-  :lang(ar) .statement-preview,
-  :lang(ar) .choice-item,
-  :lang(ar) .matching-item,
-  :lang(ar) .gapped-text-answers {
-    text-align: justify !important;
-    text-align-last: justify;
-  }
-
-  /* الشعر: صدر | عجز (JS عندك يحوّل .poetry إلى .poem/.bayt/.sadr/.ajuz) */
-  :lang(ar) .poem { direction: rtl; margin: 12px 0; }
-  :lang(ar) .poem .bayt {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    column-gap: 1.25rem;
-    align-items: baseline;
-    margin: .4rem 0;
-  }
-  :lang(ar) .poem .sadr,
-  :lang(ar) .poem .ajuz {
-    display: block;
-    text-align: justify;
-    text-align-last: justify;
-    text-justify: inter-word;
-    line-height: 2;
-    overflow-wrap: anywhere;
-  }
-  @media (max-width: 640px) {
-    :lang(ar) .poem .bayt { grid-template-columns: 1fr; row-gap: .15rem; }
-  }
-</style>
-<!-- Mint theme tweaks (optional) -->
-<style id="mint-theme">
-  :root{
-    --mint-50:#f0fff7; --mint-100:#d9ffef; --mint-200:#b8f7e0;
-    --mint-300:#8cefd0; --mint-400:#5ce1bf; --mint-500:#2ec7a6;
-    --mint-600:#22a58b; --mint-700:#1b8370; --mint-800:#17685b; --mint-900:#134f46;
-  }
-  body{ background: linear-gradient(135deg,var(--mint-50),#eefaf8); }
-  .header{ background: linear-gradient(135deg,var(--mint-400),var(--mint-600)); }
-  .btn{ background: var(--mint-600); color:#fff; }
-  .btn:hover{ background: var(--mint-700); }
-  .container, .panel, .modal, .question-preview{
-    border:1px solid rgba(20,120,100,.08);
-    box-shadow: 0 8px 28px rgba(0,0,0,.08);
-  }
-  .choice-item.correct{
-    background: rgba(46,199,166,.08);
-    border-color: rgba(46,199,166,.25);
-    color:#14665a;
-  }
-  .message.success{
-    background: rgba(46,199,166,.12);
-    border-color: var(--mint-500);
-    color: var(--mint-800);
-  }
-</style>
-
 </head>
 <body>
     <div id="messageContainer" class="message-container"></div>
     <div class="container">
         <div class="header">
             <div class="ai-badge">🤖 AI Powered</div>
-            <h1 id="main-title">🚀 محول الأسئلة </h1>
+            <h1 id="main-title">🚀 محول الأسئلة الذكي المتطور</h1>
             <p id="main-subtitle">حوّل نصوص الأسئلة إلى صيغة JSON متقدمة بضغطة زر</p>
         </div>
         <div class="content">
@@ -3300,11 +3216,5 @@ Strictly follow this formatting for each question:
         const app = new AIQuestionConverter();
     });
     </script>
-  <!-- ===== اختبار تنسيق الشعر (يمكن حذفه لاحقًا) ===== -->
-  <div class="poetry" data-delim="|">
-    قِفا نبكِ من ذِكرى حبيبٍ ومنزلِ | بسِقطِ اللوى بينَ الدُخول فحَومَلِ
-    فتوضِحُ فالمِقراةُ لم يعفُ رسمُها | لما نسجتها من جنوبٍ وشمألِ
-  </div>
-  <!-- ===== نهاية الاختبار ===== -->
 </body>
 </html>
